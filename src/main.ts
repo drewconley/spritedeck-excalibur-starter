@@ -5,41 +5,49 @@ import { Slime } from './actors/Slime';
 import documentJson from './mock-outputs/document1.json';
 import './style.css';
 
-const document = buildDocument({
-  documentJson,
-  resolveAsset: ({ originalSource }) => originalSource,
-});
-
-// WebGL textures need cross-origin images to be loaded with CORS enabled.
-await Promise.all(Object.values(document.tileSets).map(async (tileSet) => {
-  const image = new Image();
-  image.crossOrigin = 'anonymous';
-  image.src = tileSet.url;
-  await image.decode();
-  tileSet.image = image;
-}));
-
-await document.loadAssets();
-
-const room = document.children.find((child) => child instanceof Room);
-if (!room?.width || !room.height) {
-  throw new Error('The Spritedeck document must contain a sized room.');
-}
-
-const { width, height, x = 0, y = 0 } = room;
+/* Create the Excalibur game */
 const game = new Engine({
   canvasElementId: 'game',
-  width,
-  height,
+  width: 400,
+  height: 300,
   pixelArt: true,
 });
 
-const renderPlan = document.getRenderPlan();
-const roomOrigin = vec(x, y);
-const characterActors = new Map<ObjectPlacement, Actor>();
+/* Create a Spritedeck document instance  */
+const spritedeckDocument = buildDocument({
+  documentJson,
+  resolveAsset: ({ id }) => {
+    /* Point to the local versions of the assets used in Spritedeck */
+    const localAssets: Record<string, string> = {
+      '1': '/images/skeleton-hero.png',
+      '2': '/images/slime.png',
+      '3': '/images/world-tiles.png',
+    };
+    const url = localAssets[id];
+    if (!url) throw new Error(`No local image mapped for tile set ${id}`);
+    return url;
+  },
+});
 
+/* Load the images before we start the game */
+await spritedeckDocument.loadAssets();
+
+/* Find the Room we want to render. We'll start with the first one */
+const room = spritedeckDocument.children.find((child) => child instanceof Room);
+if (!room?.width || !room.height) {
+  throw new Error('The Spritedeck document contains no sized Room.');
+}
+
+const { width, height, x = 0, y = 0 } = room;
+
+const renderPlan = spritedeckDocument.getRenderPlan();
+const roomOrigin = vec(x, y);
+
+const characterActors = new Map<ObjectPlacement, Actor>();
 for (const item of renderPlan) {
   if (!(item.entity instanceof ObjectPlacement) || item.parent !== room) continue;
+
+  console.log(item)
 
   const placement = item.entity;
   switch (placement.objectType?.name) {
@@ -61,21 +69,21 @@ const mapGraphic = new Canvas({
     context.translate(-x, -y);
 
     for (const item of renderPlan) {
-      if (item.entity instanceof ObjectPlacement && characterActors.has(item.entity)) continue;
-
-      if (item.entity instanceof Rectangle && item.entity.background) {
+      if (item.entity instanceof Rectangle) {
         const rectangle = item.entity;
-        context.fillStyle = rectangle.background!;
-        context.fillRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
-      }
+        if (rectangle.background) {
+          context.fillStyle = rectangle.background;
+          context.fillRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
+        }
 
-      for (const group of item.renderData) {
-        for (const destination of group.dests) {
-          if ('color' in group) {
-            context.fillStyle = group.color;
-            context.fillRect(...destination);
-          } else {
-            context.drawImage(group.image, ...group.source, ...destination);
+        for (const group of item.renderData) {
+          for (const destination of group.dests) {
+            if ('color' in group) {
+              context.fillStyle = group.color;
+              context.fillRect(...destination);
+            } else {
+              context.drawImage(group.image, ...group.source, ...destination);
+            }
           }
         }
       }
