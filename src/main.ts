@@ -38,35 +38,16 @@ if (!room?.width || !room.height) {
   throw new Error('The Spritedeck document contains no sized Room.');
 }
 
-const { width, height, x = 0, y = 0 } = room;
-
 const renderPlan = spritedeckDocument.getRenderPlan();
-const roomOrigin = vec(x, y);
 
-const characterActors = new Map<ObjectPlacement, Actor>();
-for (const item of renderPlan) {
-  if (!(item.entity instanceof ObjectPlacement) || item.parent !== room) continue;
-
-  console.log(item)
-
-  const placement = item.entity;
-  switch (placement.objectType?.name) {
-    case 'Hero':
-      characterActors.set(placement, new Hero(placement, roomOrigin));
-      break;
-    case 'Slime':
-      characterActors.set(placement, new Slime(placement, roomOrigin));
-      break;
-  }
-}
-
+/* Draw the Rectangles */
 const mapGraphic = new Canvas({
-  width,
-  height,
+  width: room.width,
+  height: room.height,
   cache: true,
   draw: (context) => {
     context.save();
-    context.translate(-x, -y);
+    context.translate(-(room.x ?? 0), -(room.y ?? 0));
 
     for (const item of renderPlan) {
       if (item.entity instanceof Rectangle) {
@@ -93,12 +74,26 @@ const mapGraphic = new Canvas({
   },
 });
 
-const map = new Actor({ pos: vec(width / 2, height / 2) });
+const map = new Actor({ pos: vec(room.width / 2, room.height / 2) });
 map.graphics.use(mapGraphic);
 game.add(map);
 
-for (const actor of characterActors.values()) {
-  game.add(actor);
+/* Add the Objects as Excalibur actors */
+const roomOrigin = vec(room.x ?? 0, room.y ?? 0);
+for (const item of renderPlan) {
+  if (item.entity instanceof ObjectPlacement && item.parent === room) {
+    console.log(item)
+
+    const placement = item.entity;
+    switch (placement.objectTypeId) {
+      case 'hero':
+        game.add(new Hero(placement, roomOrigin));
+        break;
+      case 'slime':
+        game.add(new Slime(placement, roomOrigin));
+        break;
+    }
+  }
 }
 
 void game.start();

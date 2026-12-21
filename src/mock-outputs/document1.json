@@ -443,7 +443,7 @@
       "states": {},
       "components": {}
     },
-    "ot_bu6zlktp81aqac2": {
+    "slime": {
       "name": "Slime",
       "description": "",
       "width": 16,
@@ -506,7 +506,7 @@
           "id": "o_7efyccad4ieko29",
           "type": "Object",
           "layerId": "layer_yd1t0ce60f03hea",
-          "objectType": "ot_bu6zlktp81aqac2",
+          "objectType": "slime",
           "variant": "default",
           "x": 208,
           "y": 128,
