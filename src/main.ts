@@ -1,7 +1,5 @@
-import { Actor, Canvas, Engine, vec } from 'excalibur';
-import { buildDocument, ObjectPlacement, Rectangle, Room } from 'spritedeck';
-import { Hero } from './actors/Hero';
-import { Slime } from './actors/Slime';
+import { Engine } from 'excalibur';
+import { addSpritedeckRoom } from './addSpritedeckRoom';
 import documentJson from './mock-outputs/document1.json';
 import './style.css';
 
@@ -13,87 +11,6 @@ const game = new Engine({
   pixelArt: true,
 });
 
-/* Create a Spritedeck document instance  */
-const spritedeckDocument = buildDocument({
-  documentJson,
-  resolveAsset: ({ id }) => {
-    /* Point to the local versions of the assets used in Spritedeck */
-    const localAssets: Record<string, string> = {
-      '1': '/images/skeleton-hero.png',
-      '2': '/images/slime.png',
-      '3': '/images/world-tiles.png',
-    };
-    const url = localAssets[id];
-    if (!url) throw new Error(`No local image mapped for tile set ${id}`);
-    return url;
-  },
-});
-
-/* Load the images before we start the game */
-await spritedeckDocument.loadAssets();
-
-/* Find the Room we want to render. We'll start with the first one */
-const room = spritedeckDocument.children.find((child) => child instanceof Room);
-if (!room?.width || !room.height) {
-  throw new Error('The Spritedeck document contains no sized Room.');
-}
-
-const renderPlan = spritedeckDocument.getRenderPlan();
-
-/* Draw the Rectangles */
-const mapGraphic = new Canvas({
-  width: room.width,
-  height: room.height,
-  cache: true,
-  draw: (context) => {
-    context.save();
-    context.translate(-(room.x ?? 0), -(room.y ?? 0));
-
-    for (const item of renderPlan) {
-      if (item.entity instanceof Rectangle) {
-        const rectangle = item.entity;
-        if (rectangle.background) {
-          context.fillStyle = rectangle.background;
-          context.fillRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
-        }
-
-        for (const group of item.renderData) {
-          for (const destination of group.dests) {
-            if ('color' in group) {
-              context.fillStyle = group.color;
-              context.fillRect(...destination);
-            } else {
-              context.drawImage(group.image, ...group.source, ...destination);
-            }
-          }
-        }
-      }
-    }
-
-    context.restore();
-  },
-});
-
-const map = new Actor({ pos: vec(room.width / 2, room.height / 2) });
-map.graphics.use(mapGraphic);
-game.add(map);
-
-/* Add the Objects as Excalibur actors */
-const roomOrigin = vec(room.x ?? 0, room.y ?? 0);
-for (const item of renderPlan) {
-  if (item.entity instanceof ObjectPlacement && item.parent === room) {
-    console.log(item)
-
-    const placement = item.entity;
-    switch (placement.objectTypeId) {
-      case 'hero':
-        game.add(new Hero(placement, roomOrigin));
-        break;
-      case 'slime':
-        game.add(new Slime(placement, roomOrigin));
-        break;
-    }
-  }
-}
+await addSpritedeckRoom(documentJson, game);
 
 void game.start();
