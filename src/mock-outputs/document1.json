@@ -4,7 +4,7 @@
   "tileSets": {
     "heroTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/60b1b48d-6093-42b3-ba95-8751cfad7d03/0-skeleton-hero.png",
     "slimeTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/eb9b8c61-3cca-44c5-b9c3-d9928949f22f/0-slime.png",
-    "worldTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/04bd6622-539c-4ccf-9781-8910926394fb/0-excalibur-guide-spritesheet.png"
+    "worldTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/b03c5ca1-e66b-47d4-b682-7c1bb1051a5c/0-world-tiles.png"
   },
   "tiles": {
     "tile_po74ck5xh6w0y87": {
@@ -418,9 +418,56 @@
           ]
         }
       ]
+    },
+    "tile_2mgpnbwim6pajel": {
+      "tileSet": "worldTileSet",
+      "patternType": "Adaptive",
+      "drawLayer": 0,
+      "tags": [],
+      "frames": [
+        {
+          "delayAfter": 200,
+          "layers": [
+            {
+              "solo": [
+                32,
+                112,
+                16,
+                16
+              ]
+            }
+          ]
+        }
+      ]
     }
   },
   "objectTypes": {
+    "warp": {
+      "name": "Warp Tile Object",
+      "description": "",
+      "width": 16,
+      "height": 16,
+      "canResizeX": false,
+      "canResizeY": false,
+      "emptyTileBackgroundColor": "rgba(255, 0, 0, 1)",
+      "customProperties": {
+        "warpId": {
+          "name": "Warp ID"
+        }
+      },
+      "variants": {
+        "default": {
+          "name": "Default",
+          "tile": "tile_2mgpnbwim6pajel",
+          "tileOriginX": 0,
+          "tileOriginY": 0,
+          "canResizeX": false,
+          "canResizeY": false
+        }
+      },
+      "states": {},
+      "components": {}
+    },
     "hero": {
       "name": "Hero",
       "description": "",
@@ -479,6 +526,154 @@
   "markers": [],
   "children": [
     {
+      "id": "room_qwr0spi5cw3jr31",
+      "type": "Room",
+      "name": "Second Room",
+      "x": 800,
+      "y": -96,
+      "w": 368,
+      "h": 704,
+      "customProperties": {},
+      "stamps": [],
+      "children": [
+        {
+          "id": "o_qjo7q0kaiu6pxr0",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "warp",
+          "variant": "default",
+          "x": 928,
+          "y": 48,
+          "w": 16,
+          "h": 16,
+          "events": [],
+          "customProperties": {
+            "warpId": "o_bkilca0z79xteb4"
+          }
+        },
+        {
+          "id": "o_0fj2fn5xfj4a5cv",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "hero",
+          "variant": "default",
+          "x": 896,
+          "y": 256,
+          "w": 32,
+          "h": 32,
+          "events": [],
+          "customProperties": {}
+        },
+        {
+          "id": "o_uwqw95pxtmzn20f",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "slime",
+          "variant": "default",
+          "x": 896,
+          "y": -48,
+          "w": 64,
+          "h": 64,
+          "events": [],
+          "customProperties": {}
+        },
+        {
+          "id": "o_d9d2ur11kaqehla",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "slime",
+          "variant": "default",
+          "x": 960,
+          "y": 48,
+          "w": 64,
+          "h": 64,
+          "events": [],
+          "customProperties": {}
+        },
+        {
+          "id": "o_slcj3yrw0zd250e",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "slime",
+          "variant": "default",
+          "x": 880,
+          "y": 128,
+          "w": 64,
+          "h": 64,
+          "events": [],
+          "customProperties": {}
+        },
+        {
+          "id": "o_hic1svijh1m9h8w",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "slime",
+          "variant": "default",
+          "x": 992,
+          "y": 304,
+          "w": 64,
+          "h": 64,
+          "events": [],
+          "customProperties": {}
+        },
+        {
+          "id": "rect_jo6ed4tg9s2rtcz",
+          "type": "Rectangle",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "x": 976,
+          "y": 272,
+          "w": 112,
+          "h": 288,
+          "tile": "tile_exvteqhkjtnfjnu",
+          "autoTileWithNeighbors": true,
+          "background": "rgba(255, 255, 255, 1)",
+          "customProperties": {},
+          "stamps": []
+        },
+        {
+          "id": "rect_cbd2iyrblhgc0g3",
+          "type": "Rectangle",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "x": 912,
+          "y": 336,
+          "w": 64,
+          "h": 48,
+          "tile": "tile_exvteqhkjtnfjnu",
+          "autoTileWithNeighbors": true,
+          "background": "rgba(255, 255, 255, 1)",
+          "customProperties": {},
+          "stamps": []
+        },
+        {
+          "id": "rect_zgxg67rkoaa9pe8",
+          "type": "Rectangle",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "x": 864,
+          "y": -64,
+          "w": 176,
+          "h": 400,
+          "tile": "tile_exvteqhkjtnfjnu",
+          "autoTileWithNeighbors": true,
+          "background": "rgba(255, 255, 255, 1)",
+          "customProperties": {},
+          "stamps": []
+        },
+        {
+          "id": "rect_plbp3w8x3cq0ppf",
+          "type": "Rectangle",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "x": 800,
+          "y": -96,
+          "w": 368,
+          "h": 704,
+          "tile": "tile_igf5p0hdy57a2rq",
+          "background": "rgba(255, 255, 255, 1)",
+          "customProperties": {},
+          "stamps": []
+        }
+      ]
+    },
+    {
       "id": "room_nkqoyir7m53tg3q",
       "type": "Room",
       "name": "First Room",
@@ -489,6 +684,21 @@
       "customProperties": {},
       "stamps": [],
       "children": [
+        {
+          "id": "o_bkilca0z79xteb4",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "warp",
+          "variant": "default",
+          "x": 208,
+          "y": 176,
+          "w": 16,
+          "h": 16,
+          "events": [],
+          "customProperties": {
+            "warpId": "o_qjo7q0kaiu6pxr0"
+          }
+        },
         {
           "id": "o_p5mdgimrkeqt34f",
           "type": "Object",

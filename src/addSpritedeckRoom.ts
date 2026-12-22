@@ -2,6 +2,7 @@ import { Actor, Canvas, vec, type Engine } from 'excalibur';
 import { buildDocument, ObjectPlacement, Rectangle, Room } from 'spritedeck';
 import { Hero } from './actors/Hero';
 import { Slime } from './actors/Slime';
+import { Warp } from './actors/Warp';
 
 export const addSpritedeckRoom = async (
   documentJson: unknown,
@@ -87,6 +88,9 @@ export const addSpritedeckRoom = async (
           break;
         case 'slime':
           game.add(new Slime(placement, roomOrigin));
+          break;
+        case 'warp':
+          game.add(new Warp(placement, roomOrigin));
           break;
       }
     }
