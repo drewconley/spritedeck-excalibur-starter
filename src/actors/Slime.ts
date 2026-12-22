@@ -1,5 +1,6 @@
-import { Actor, Animation, AnimationStrategy, ImageSource, SpriteSheet, vec, type Vector } from 'excalibur';
+import { Actor, Animation, AnimationStrategy, ImageSource, SpriteSheet, vec, type Engine, type Vector } from 'excalibur';
 import type { ObjectPlacement } from 'spritedeck';
+import { Hero } from './Hero';
 
 export class Slime extends Actor {
   constructor(placement: ObjectPlacement, roomOrigin: Vector) {
@@ -31,5 +32,20 @@ export class Slime extends Actor {
       AnimationStrategy.Loop,
     );
     this.graphics.use(idle);
+  }
+
+  onPreUpdate(engine: Engine, elapsed: number) {
+    const hero = engine.currentScene.actors.find((actor) => actor instanceof Hero);
+    if (!hero) return;
+
+    const direction = hero.center.sub(this.center);
+    const distance = direction.magnitude;
+    const speed = 40;
+    const stoppingDistance = 20;
+
+    if (distance > stoppingDistance) {
+      const step = Math.min(speed * elapsed / 1000, distance - stoppingDistance);
+      this.pos = this.pos.add(direction.normalize().scale(step));
+    }
   }
 }
