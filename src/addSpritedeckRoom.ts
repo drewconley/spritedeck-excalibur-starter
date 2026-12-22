@@ -1,5 +1,5 @@
-import { Actor, BoundingBox, Canvas, vec, type Scene } from 'excalibur';
-import { ObjectPlacement, Rectangle, Room, type SpritedeckDocument } from 'spritedeck';
+import { Actor, BoundingBox, Canvas, vec, type Scene, type Vector } from 'excalibur';
+import { getFrameIndexAt, ObjectPlacement, Rectangle, Room, type SpritedeckDocument } from 'spritedeck';
 import { Hero } from './actors/Hero';
 import { Slime } from './actors/Slime';
 import { Warp } from './actors/Warp';
@@ -7,9 +7,8 @@ import { Warp } from './actors/Warp';
 export const addSpritedeckRoom = (
   spritedeckDocument: SpritedeckDocument,
   scene: Scene,
-  onWarp: (warpId: string) => void,
   roomId: string | null = null,
-  arrival?: ObjectPlacement,
+  heroStartPosition?: Vector,
 ) => {
   /* Find the Room we want to render, defaulting to the first Room */
   const rooms = spritedeckDocument.children.filter((child) => child instanceof Room);
@@ -24,20 +23,23 @@ export const addSpritedeckRoom = (
   const mapGraphic = new Canvas({
     width: room.width,
     height: room.height,
-    cache: true,
+    cache: false,
     draw: (context) => {
       context.save();
       context.translate(-(room.x ?? 0), -(room.y ?? 0));
+      const time = performance.now();
 
       for (const item of renderPlan) {
-        if (item.entity instanceof Rectangle && item.parent === room) {
+        if (item.phase === 'layer' && item.entity instanceof Rectangle && item.parent === room) {
           const rectangle = item.entity;
           if (rectangle.background) {
             context.fillStyle = rectangle.background;
             context.fillRect(rectangle.x, rectangle.y, rectangle.width, rectangle.height);
           }
 
-          for (const group of item.renderData) {
+          const frameIndex = getFrameIndexAt(item.frames, time);
+          const renderData = item.frames[frameIndex]?.renderData ?? item.renderData;
+          for (const group of renderData) {
             for (const destination of group.dests) {
               if ('color' in group) {
                 context.fillStyle = group.color;
@@ -64,42 +66,35 @@ export const addSpritedeckRoom = (
     if (item.entity instanceof ObjectPlacement && item.parent === room) {
       const placement = item.entity;
       switch (placement.objectTypeId) {
-        case 'hero':
-          scene.add(new Hero(placement, roomOrigin));
+
+        /* Hero */
+        case 'hero': {
+          const hero = new Hero(placement, roomOrigin);
+          if (heroStartPosition) hero.pos = heroStartPosition.clone();
+          scene.add(hero);
+
+          scene.camera.clearAllStrategies();
+          scene.camera.pos = hero.center;
+          scene.camera.strategy.lockToActor(hero);
+          scene.camera.strategy.limitCameraBounds(new BoundingBox(
+            0, 0,
+            Math.max(room.width, scene.engine.drawWidth),
+            Math.max(room.height, scene.engine.drawHeight),
+          ));
           break;
+        }
+
+        /* Slime */
         case 'slime':
           scene.add(new Slime(placement, roomOrigin));
           break;
+
+        /* Warp Point */
         case 'warp':
-          scene.add(new Warp(placement, roomOrigin, onWarp, placement.id === arrival?.id));
+          scene.add(new Warp(placement, roomOrigin, heroStartPosition !== undefined));
           break;
       }
     }
   }
 
-  let hero = scene.actors.find((actor) => actor instanceof Hero);
-  if (!hero && arrival) {
-    const heroPlacement = renderPlan.find((item) =>
-      item.entity instanceof ObjectPlacement && item.entity.objectTypeId === 'hero',
-    )?.entity;
-    if (heroPlacement instanceof ObjectPlacement) {
-      hero = new Hero(heroPlacement, roomOrigin);
-      scene.add(hero);
-    }
-  }
-
-  if (hero) {
-    if (arrival) {
-      const warpCenter = vec(arrival.x + (arrival.width ?? 16) / 2, arrival.y + (arrival.height ?? 16) / 2).sub(roomOrigin);
-      hero.pos = hero.pos.add(warpCenter.sub(hero.center));
-    }
-    scene.camera.clearAllStrategies();
-    scene.camera.pos = hero.center;
-    scene.camera.strategy.lockToActor(hero);
-    scene.camera.strategy.limitCameraBounds(new BoundingBox(
-      0, 0,
-      Math.max(room.width, scene.engine.drawWidth),
-      Math.max(room.height, scene.engine.drawHeight),
-    ));
-  }
 };

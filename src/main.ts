@@ -1,8 +1,9 @@
-import { Engine } from 'excalibur';
+import { Engine, Scene } from 'excalibur';
 import { buildDocument } from 'spritedeck';
-import { RoomScene } from './RoomScene';
+import { addSpritedeckRoom } from './addSpritedeckRoom';
 import documentJson from './mock-outputs/document1.json';
 import './style.css';
+import { bindHeroEnteredWarp } from './events/bindHeroEnteredWarp.ts';
 
 /* Create the Excalibur game */
 const game = new Engine({
@@ -28,5 +29,14 @@ const spritedeckDocument = buildDocument({
 });
 await spritedeckDocument.loadAssets();
 
-game.addScene('room', new RoomScene(spritedeckDocument));
+/* Create a scene to hold the current room */
+const roomScene = new Scene();
+roomScene.on('initialize', () => {
+  addSpritedeckRoom(spritedeckDocument, roomScene);
+});
+game.addScene('room', roomScene);
+
+/* Listen for events */
+bindHeroEnteredWarp(game, spritedeckDocument, roomScene);
+
 void game.start('room');

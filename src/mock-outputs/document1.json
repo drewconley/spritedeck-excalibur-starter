@@ -442,32 +442,6 @@
     }
   },
   "objectTypes": {
-    "warp": {
-      "name": "Warp Tile Object",
-      "description": "",
-      "width": 16,
-      "height": 16,
-      "canResizeX": false,
-      "canResizeY": false,
-      "emptyTileBackgroundColor": "rgba(255, 0, 0, 1)",
-      "customProperties": {
-        "warpId": {
-          "name": "Warp ID"
-        }
-      },
-      "variants": {
-        "default": {
-          "name": "Default",
-          "tile": "tile_2mgpnbwim6pajel",
-          "tileOriginX": 0,
-          "tileOriginY": 0,
-          "canResizeX": false,
-          "canResizeY": false
-        }
-      },
-      "states": {},
-      "components": {}
-    },
     "hero": {
       "name": "Hero",
       "description": "",
@@ -511,6 +485,32 @@
       },
       "states": {},
       "components": {}
+    },
+    "warp": {
+      "name": "Warp Tile Object",
+      "description": "",
+      "width": 16,
+      "height": 16,
+      "canResizeX": false,
+      "canResizeY": false,
+      "emptyTileBackgroundColor": "rgba(255, 0, 0, 1)",
+      "customProperties": {
+        "warpId": {
+          "name": "Warp ID"
+        }
+      },
+      "variants": {
+        "default": {
+          "name": "Default",
+          "tile": "tile_2mgpnbwim6pajel",
+          "tileOriginX": 0,
+          "tileOriginY": 0,
+          "canResizeX": false,
+          "canResizeY": false
+        }
+      },
+      "states": {},
+      "components": {}
     }
   },
   "componentDefinitions": {},
@@ -536,21 +536,6 @@
       "customProperties": {},
       "stamps": [],
       "children": [
-        {
-          "id": "o_qjo7q0kaiu6pxr0",
-          "type": "Object",
-          "layerId": "layer_yd1t0ce60f03hea",
-          "objectType": "warp",
-          "variant": "default",
-          "x": 928,
-          "y": 48,
-          "w": 16,
-          "h": 16,
-          "events": [],
-          "customProperties": {
-            "warpId": "o_bkilca0z79xteb4"
-          }
-        },
         {
           "id": "o_0fj2fn5xfj4a5cv",
           "type": "Object",
@@ -615,6 +600,21 @@
           "h": 64,
           "events": [],
           "customProperties": {}
+        },
+        {
+          "id": "o_qjo7q0kaiu6pxr0",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "warp",
+          "variant": "default",
+          "x": 928,
+          "y": 48,
+          "w": 16,
+          "h": 16,
+          "events": [],
+          "customProperties": {
+            "warpId": "o_bkilca0z79xteb4"
+          }
         },
         {
           "id": "rect_jo6ed4tg9s2rtcz",
@@ -685,21 +685,6 @@
       "stamps": [],
       "children": [
         {
-          "id": "o_bkilca0z79xteb4",
-          "type": "Object",
-          "layerId": "layer_yd1t0ce60f03hea",
-          "objectType": "warp",
-          "variant": "default",
-          "x": 208,
-          "y": 176,
-          "w": 16,
-          "h": 16,
-          "events": [],
-          "customProperties": {
-            "warpId": "o_qjo7q0kaiu6pxr0"
-          }
-        },
-        {
           "id": "o_p5mdgimrkeqt34f",
           "type": "Object",
           "layerId": "layer_yd1t0ce60f03hea",
@@ -724,6 +709,21 @@
           "h": 64,
           "events": [],
           "customProperties": {}
+        },
+        {
+          "id": "o_bkilca0z79xteb4",
+          "type": "Object",
+          "layerId": "layer_yd1t0ce60f03hea",
+          "objectType": "warp",
+          "variant": "default",
+          "x": 208,
+          "y": 176,
+          "w": 16,
+          "h": 16,
+          "events": [],
+          "customProperties": {
+            "warpId": "o_qjo7q0kaiu6pxr0"
+          }
         },
         {
           "id": "rect_mcln12e16kyv630",
