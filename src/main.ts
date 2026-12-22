@@ -3,7 +3,6 @@ import { buildDocument, createClient } from 'spritedeck';
 import { addSpritedeckRoom } from './addSpritedeckRoom';
 import documentJson from './mock-outputs/document1.json';
 import './style.css';
-import { bindHeroEnteredWarp } from './events/bindHeroEnteredWarp.ts';
 
 /* Create the Excalibur game */
 const game = new Engine({
@@ -23,9 +22,8 @@ const spritedeckDocument = isPreview
     documentJson,
     resolveAsset: ({ id }) => {
       const localAssets: Record<string, string> = {
-        heroTileSet: '/images/skeleton-hero.png',
-        slimeTileSet: '/images/slime.png',
-        worldTileSet: '/images/world-tiles.png',
+        // Link your local public assets here by tile set ID.
+        // worldTileSet: '/images/world-tiles.png',
       };
       const url = localAssets[id];
       if (!url) throw new Error(`No local image mapped for tile set ${id}`);
@@ -51,8 +49,4 @@ roomScene.on('initialize', () => {
   addSpritedeckRoom(spritedeckDocument, roomScene, spritedeckDocument.getPreviewSelectedRoom()?.id ?? null);
 });
 game.addScene('room', roomScene);
-
-/* Listen for events */
-bindHeroEnteredWarp(game, spritedeckDocument, roomScene);
-
 void game.start('room');

@@ -1,14 +1,12 @@
-import { Actor, BoundingBox, Canvas, vec, type Scene, type Vector } from 'excalibur';
+import { Actor, Canvas, vec, type Scene } from 'excalibur';
 import { getFrameIndexAt, ObjectPlacement, Rectangle, Room, type SpritedeckDocument } from 'spritedeck';
-import { Hero } from './actors/Hero';
-import { Slime } from './actors/Slime';
-import { Warp } from './actors/Warp';
+// Import your Actor classes here.
+// import { MyActor } from './actors/MyActor';
 
 export const addSpritedeckRoom = (
   spritedeckDocument: SpritedeckDocument,
   scene: Scene,
   roomId: string | null = null,
-  heroStartPosition?: Vector,
 ) => {
   /* Find the Room we want to render, defaulting to the first Room */
   const rooms = spritedeckDocument.children.filter((child) => child instanceof Room);
@@ -61,40 +59,14 @@ export const addSpritedeckRoom = (
   scene.add(map);
 
   /* Add the Objects as Excalibur actors */
-  const roomOrigin = vec(room.x ?? 0, room.y ?? 0);
   for (const item of renderPlan) {
     if (item.entity instanceof ObjectPlacement && item.parent === room) {
       const placement = item.entity;
       switch (placement.objectTypeId) {
-
-        /* Hero */
-        case 'hero': {
-          const hero = new Hero(placement, roomOrigin);
-          if (heroStartPosition) hero.pos = heroStartPosition.clone();
-          scene.add(hero);
-
-          scene.camera.clearAllStrategies();
-          scene.camera.pos = hero.center;
-          scene.camera.strategy.lockToActor(hero);
-          scene.camera.strategy.limitCameraBounds(new BoundingBox(
-            0, 0,
-            Math.max(room.width, scene.engine.drawWidth),
-            Math.max(room.height, scene.engine.drawHeight),
-          ));
-          break;
-        }
-
-        /* Slime */
-        case 'slime':
-          scene.add(new Slime(placement, roomOrigin));
-          break;
-
-        /* Warp Point */
-        case 'warp':
-          scene.add(new Warp(placement, roomOrigin, heroStartPosition !== undefined));
-          break;
+        // case 'myObject':
+        //   scene.add(new MyActor(placement, vec(room.x ?? 0, room.y ?? 0)));
+        //   break;
       }
     }
   }
-
 };
