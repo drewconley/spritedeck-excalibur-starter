@@ -1,5 +1,6 @@
 import { Engine } from 'excalibur';
-import { addSpritedeckRoom } from './addSpritedeckRoom';
+import { buildDocument } from 'spritedeck';
+import { RoomScene } from './RoomScene';
 import documentJson from './mock-outputs/document1.json';
 import './style.css';
 
@@ -11,6 +12,21 @@ const game = new Engine({
   pixelArt: true,
 });
 
-await addSpritedeckRoom(documentJson, game);
+/* Create and load the Spritedeck document once */
+const spritedeckDocument = buildDocument({
+  documentJson,
+  resolveAsset: ({ id }) => {
+    const localAssets: Record<string, string> = {
+      heroTileSet: '/images/skeleton-hero.png',
+      slimeTileSet: '/images/slime.png',
+      worldTileSet: '/images/world-tiles.png',
+    };
+    const url = localAssets[id];
+    if (!url) throw new Error(`No local image mapped for tile set ${id}`);
+    return url;
+  },
+});
+await spritedeckDocument.loadAssets();
 
-void game.start();
+game.addScene('room', new RoomScene(spritedeckDocument));
+void game.start('room');

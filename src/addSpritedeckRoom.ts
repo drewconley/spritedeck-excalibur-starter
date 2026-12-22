@@ -1,33 +1,16 @@
-import { Actor, Canvas, vec, type Engine } from 'excalibur';
-import { buildDocument, ObjectPlacement, Rectangle, Room } from 'spritedeck';
+import { Actor, BoundingBox, Canvas, vec, type Scene } from 'excalibur';
+import { ObjectPlacement, Rectangle, Room, type SpritedeckDocument } from 'spritedeck';
 import { Hero } from './actors/Hero';
 import { Slime } from './actors/Slime';
 import { Warp } from './actors/Warp';
 
-export const addSpritedeckRoom = async (
-  documentJson: unknown,
-  game: Engine,
+export const addSpritedeckRoom = (
+  spritedeckDocument: SpritedeckDocument,
+  scene: Scene,
+  onWarp: (warpId: string) => void,
   roomId: string | null = null,
+  arrival?: ObjectPlacement,
 ) => {
-  /* Create a Spritedeck document instance */
-  const spritedeckDocument = buildDocument({
-    documentJson,
-    resolveAsset: ({ id }) => {
-      /* Point to the local versions of the assets used in Spritedeck */
-      const localAssets: Record<string, string> = {
-        'heroTileSet': '/images/skeleton-hero.png',
-        'slimeTileSet': '/images/slime.png',
-        'worldTileSet': '/images/world-tiles.png',
-      };
-      const url = localAssets[id];
-      if (!url) throw new Error(`No local image mapped for tile set ${id}`);
-      return url;
-    },
-  });
-
-  /* Load the images before we start the game */
-  await spritedeckDocument.loadAssets();
-
   /* Find the Room we want to render, defaulting to the first Room */
   const rooms = spritedeckDocument.children.filter((child) => child instanceof Room);
   const room = roomId === null ? rooms[0] : rooms.find((room) => room.id === roomId);
@@ -73,26 +56,50 @@ export const addSpritedeckRoom = async (
 
   const map = new Actor({ pos: vec(room.width / 2, room.height / 2) });
   map.graphics.use(mapGraphic);
-  game.add(map);
+  scene.add(map);
 
   /* Add the Objects as Excalibur actors */
   const roomOrigin = vec(room.x ?? 0, room.y ?? 0);
   for (const item of renderPlan) {
     if (item.entity instanceof ObjectPlacement && item.parent === room) {
-      console.log(item)
-
       const placement = item.entity;
       switch (placement.objectTypeId) {
         case 'hero':
-          game.add(new Hero(placement, roomOrigin));
+          scene.add(new Hero(placement, roomOrigin));
           break;
         case 'slime':
-          game.add(new Slime(placement, roomOrigin));
+          scene.add(new Slime(placement, roomOrigin));
           break;
         case 'warp':
-          game.add(new Warp(placement, roomOrigin));
+          scene.add(new Warp(placement, roomOrigin, onWarp, placement.id === arrival?.id));
           break;
       }
     }
+  }
+
+  let hero = scene.actors.find((actor) => actor instanceof Hero);
+  if (!hero && arrival) {
+    const heroPlacement = renderPlan.find((item) =>
+      item.entity instanceof ObjectPlacement && item.entity.objectTypeId === 'hero',
+    )?.entity;
+    if (heroPlacement instanceof ObjectPlacement) {
+      hero = new Hero(heroPlacement, roomOrigin);
+      scene.add(hero);
+    }
+  }
+
+  if (hero) {
+    if (arrival) {
+      const warpCenter = vec(arrival.x + (arrival.width ?? 16) / 2, arrival.y + (arrival.height ?? 16) / 2).sub(roomOrigin);
+      hero.pos = hero.pos.add(warpCenter.sub(hero.center));
+    }
+    scene.camera.clearAllStrategies();
+    scene.camera.pos = hero.center;
+    scene.camera.strategy.lockToActor(hero);
+    scene.camera.strategy.limitCameraBounds(new BoundingBox(
+      0, 0,
+      Math.max(room.width, scene.engine.drawWidth),
+      Math.max(room.height, scene.engine.drawHeight),
+    ));
   }
 };
