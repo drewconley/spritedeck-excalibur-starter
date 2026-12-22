@@ -14,9 +14,9 @@ export const addSpritedeckRoom = async (
     resolveAsset: ({ id }) => {
       /* Point to the local versions of the assets used in Spritedeck */
       const localAssets: Record<string, string> = {
-        '1': '/images/skeleton-hero.png',
-        '2': '/images/slime.png',
-        '3': '/images/world-tiles.png',
+        'heroTileSet': '/images/skeleton-hero.png',
+        'slimeTileSet': '/images/slime.png',
+        'worldTileSet': '/images/world-tiles.png',
       };
       const url = localAssets[id];
       if (!url) throw new Error(`No local image mapped for tile set ${id}`);

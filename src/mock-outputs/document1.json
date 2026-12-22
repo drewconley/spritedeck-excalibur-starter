@@ -2,13 +2,13 @@
   "name": "First Document",
   "gameVariables": {},
   "tileSets": {
-    "1": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/60b1b48d-6093-42b3-ba95-8751cfad7d03/0-skeleton-hero.png",
-    "2": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/eb9b8c61-3cca-44c5-b9c3-d9928949f22f/0-slime.png",
-    "3": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/04bd6622-539c-4ccf-9781-8910926394fb/0-excalibur-guide-spritesheet.png"
+    "heroTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/60b1b48d-6093-42b3-ba95-8751cfad7d03/0-skeleton-hero.png",
+    "slimeTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/eb9b8c61-3cca-44c5-b9c3-d9928949f22f/0-slime.png",
+    "worldTileSet": "https://rewd1amkzqfzffeu.public.blob.vercel-storage.com/quota-v1/tSyDtD7HEXgDU5ty0Gi7ZuKSbsH2/04bd6622-539c-4ccf-9781-8910926394fb/0-excalibur-guide-spritesheet.png"
   },
   "tiles": {
     "tile_po74ck5xh6w0y87": {
-      "tileSet": "1",
+      "tileSet": "heroTileSet",
       "patternType": "Adaptive",
       "drawLayer": 0,
       "tags": [],
@@ -29,7 +29,7 @@
       ]
     },
     "tile_6xw3r8mfz2f26ga": {
-      "tileSet": "2",
+      "tileSet": "slimeTileSet",
       "patternType": "Adaptive",
       "drawLayer": 0,
       "tags": [],
@@ -89,7 +89,7 @@
       ]
     },
     "tile_exvteqhkjtnfjnu": {
-      "tileSet": "3",
+      "tileSet": "worldTileSet",
       "patternType": "Adaptive",
       "drawLayer": 0,
       "tags": [],
@@ -386,7 +386,7 @@
       ]
     },
     "tile_igf5p0hdy57a2rq": {
-      "tileSet": "3",
+      "tileSet": "worldTileSet",
       "patternType": "Adaptive",
       "drawLayer": 0,
       "tags": [],
@@ -484,8 +484,8 @@
       "name": "First Room",
       "x": 0,
       "y": 0,
-      "w": 480,
-      "h": 256,
+      "w": 624,
+      "h": 448,
       "customProperties": {},
       "stamps": [],
       "children": [
@@ -508,8 +508,8 @@
           "layerId": "layer_yd1t0ce60f03hea",
           "objectType": "slime",
           "variant": "default",
-          "x": 208,
-          "y": 128,
+          "x": 192,
+          "y": 96,
           "w": 64,
           "h": 64,
           "events": [],
@@ -563,8 +563,8 @@
           "layerId": "layer_yd1t0ce60f03hea",
           "x": 0,
           "y": 0,
-          "w": 480,
-          "h": 256,
+          "w": 624,
+          "h": 448,
           "tile": "tile_igf5p0hdy57a2rq",
           "background": "rgba(255, 255, 255, 1)",
           "customProperties": {},
