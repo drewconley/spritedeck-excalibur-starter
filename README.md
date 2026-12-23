@@ -60,3 +60,9 @@ npm run build
 ```
 
 The production build is written to `dist/`. Run `npm run preview` to test it locally.
+
+## Art
+
+Two character assets included in this repository are from the free version of [Cute Fantasy RPG](https://kenmi-art.itch.io/cute-fantasy-rpg).
+
+Please consider purchasing the full asset pack.
