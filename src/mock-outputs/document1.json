@@ -1,0 +1,32 @@
+{
+  "name": "Starter Document",
+  "gameVariables": {},
+  "tileSets": {},
+  "tiles": {},
+  "objectTypes": {},
+  "componentDefinitions": {},
+  "layerOrder": "top-to-bottom",
+  "layers": [
+    {
+      "id": "default",
+      "name": "Default Layer",
+      "color": "#40739e",
+      "isVisible": true
+    }
+  ],
+  "markers": [],
+  "children": [
+    {
+      "id": "room",
+      "type": "Room",
+      "name": "First Room",
+      "x": 0,
+      "y": 0,
+      "w": 400,
+      "h": 300,
+      "customProperties": {},
+      "stamps": [],
+      "children": []
+    }
+  ]
+}
